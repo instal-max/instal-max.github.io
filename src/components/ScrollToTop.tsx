@@ -28,9 +28,11 @@ const ScrollToTop: React.FC = () => {
     <button
       className={`scroll-to-top ${isVisible ? "visible" : ""}`}
       onClick={scrollToTop}
-      aria-label="Scroll to top"
+      aria-label="Przewiń do góry"
     >
-      <i className="fas fa-arrow-up"></i>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" />
+      </svg>
     </button>
   );
 };

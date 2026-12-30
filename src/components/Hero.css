@@ -1,152 +1,218 @@
 .hero {
-  padding: 120px 0 80px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 92px var(--gutter) 40px;
+  overflow: hidden;
+  background: linear-gradient(
+    #7f92b3 0%,
+    #a5b9d0 32%,
+    #d5dde3 54%,
+    #f7dccd 78%,
+    #fff 100%
+  );
 }
 
-.hero-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
+.hero-clouds {
+  position: absolute;
+  inset: 25% auto 0 0;
+  z-index: -1;
+  width: 200%;
+  background-image: radial-gradient(
+      ellipse 13% 24% at 18% 52%,
+      rgba(255, 246, 240, 0.95),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 17% 20% at 30% 64%,
+      rgba(255, 233, 221, 0.95),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 9% 15% at 41% 55%,
+      rgba(255, 255, 255, 0.85),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 15% 26% at 72% 36%,
+      rgba(255, 250, 247, 0.9),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 12% 16% at 84% 48%,
+      rgba(255, 236, 226, 0.9),
+      transparent
+    );
+  background-size: 50% 100%;
+  mask-image: linear-gradient(#000 60%, transparent);
 }
 
-.hero-content h1 {
-  font-size: 3rem;
+.hero-wordmark {
+  --delay: 0.7s;
+  margin-left: -0.07em;
+  font-size: 21.5vw;
   font-weight: 700;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
 }
 
-.hero-content p {
-  font-size: 1.2rem;
-  margin-bottom: 2rem;
-  opacity: 0.9;
-  line-height: 1.6;
+.hero-stage,
+.hero-bottom {
+  display: grid;
+  grid-template-columns: 62.5% 1fr;
+}
+
+.hero-stage {
+  flex: 1;
+  align-items: start;
+}
+
+.hero-stage h1 {
+  --delay: 0.1s;
+  margin-top: 2vw;
+  font-size: clamp(2.75rem, 4.3vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.hero-radiator {
+  position: relative;
+  justify-self: center;
+  /* Height left under the wordmark, times the drawing's aspect ratio */
+  width: clamp(280px, calc((100vh - 240px - 15.5vw) * 1.76), 80%);
+  margin-top: -4.8vw;
+  overflow: visible;
+}
+
+.hero-bottom {
+  align-items: end;
+  padding-top: 32px;
+}
+
+.hero-bottom p {
+  --delay: 0.3s;
+  max-width: 30em;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 1rem;
   flex-wrap: wrap;
+  gap: 10px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 12px 24px;
-  text-decoration: none;
-  border-radius: 50px;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  border: none;
-  cursor: pointer;
-  font-size: 1rem;
-  font-family: inherit;
+.hero-buttons .btn {
+  --delay: 0.45s;
 }
 
-.btn-primary {
-  background-color: #ff6b35;
-  color: white;
+.hero-buttons .btn + .btn {
+  --delay: 0.6s;
 }
 
-.btn-primary:hover {
-  background-color: #e55a2b;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
-}
-
-.btn-secondary {
-  background-color: transparent;
-  color: white;
-  border: 2px solid white;
-}
-
-.btn-secondary:hover {
-  background-color: white;
-  color: #333;
-  transform: translateY(-2px);
-}
-
-.hero-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-graphic {
-  width: 300px;
-  height: 300px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  animation: float 6s ease-in-out infinite;
-}
-
-.hero-graphic i {
-  font-size: 8rem;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
+@media (prefers-reduced-motion: no-preference) {
+  .hero-clouds {
+    animation: clouds 70s linear infinite;
   }
-  50% {
-    transform: translateY(-20px);
+
+  .hero-radiator {
+    animation: arrive 1.8s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+      bank 7s ease-in-out infinite alternate;
+  }
+
+  .radiator-body {
+    animation: hover 4s ease-in-out infinite alternate;
+  }
+
+  .radiator-heat {
+    animation: glow 3s ease-in-out 4s infinite alternate;
+  }
+
+  .radiator-heat rect {
+    animation: heat-up 1.4s ease-out backwards;
   }
 }
 
-@media (max-width: 768px) {
-  .hero-container {
+@keyframes clouds {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Uses translate so it can run alongside bank, which animates transform */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: -18vw 60px;
+  }
+}
+
+@keyframes bank {
+  from {
+    transform: perspective(1100px) rotateY(-20deg) rotateX(5deg) rotate(-3deg);
+  }
+  to {
+    transform: perspective(1100px) rotateY(20deg) rotateX(-4deg) rotate(3deg);
+  }
+}
+
+@keyframes hover {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes heat-up {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes glow {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding-top: 84px;
+    padding-bottom: 32px;
+  }
+
+  .hero-clouds {
+    width: 600%;
+  }
+
+  .hero-stage,
+  .hero-bottom {
     grid-template-columns: 1fr;
-    text-align: center;
-    gap: 2rem;
   }
 
-  .hero-content h1 {
-    font-size: 2.5rem;
+  .hero-stage {
+    align-content: space-between;
   }
 
-  .hero-graphic {
-    width: 200px;
-    height: 200px;
+  .hero-stage h1 {
+    order: -1;
+    margin-top: 20px;
   }
 
-  .hero-graphic i {
-    font-size: 5rem;
+  .hero-radiator {
+    width: min(100%, 560px);
+    margin-top: 32px;
   }
 
-  .hero-buttons {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-content h1 {
-    font-size: 2rem;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .btn {
-    width: 100%;
-    max-width: 250px;
-    justify-content: center;
+  .hero-bottom {
+    gap: 24px;
   }
 }

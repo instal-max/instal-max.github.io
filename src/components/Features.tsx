@@ -2,7 +2,6 @@ import React from "react";
 import "./Features.css";
 
 interface FeatureItem {
-  icon: string;
   title: string;
   description: string;
 }
@@ -10,23 +9,19 @@ interface FeatureItem {
 const Features: React.FC = () => {
   const features: FeatureItem[] = [
     {
-      icon: "fas fa-clock",
       title: "Serwis awaryjny",
       description: "Naprawy awaryjne, gdy najbardziej ich potrzebujesz",
     },
     {
-      icon: "fas fa-certificate",
       title: "Certyfikowani technicy",
       description: "Specjaliści od systemów grzewczych",
     },
     {
-      icon: "fas fa-money-bill-wave",
       title: "Konkurencyjne ceny",
       description:
         "Uczciwe, przejrzyste ceny na usługi grzewcze bez ukrytych opłat",
     },
     {
-      icon: "fas fa-thumbs-up",
       title: "Gwarancja satysfakcji",
       description: "100% gwarancja satysfakcji na prace",
     },
@@ -34,18 +29,16 @@ const Features: React.FC = () => {
 
   return (
     <section className="features">
-      <div className="container">
-        <div className="features-grid">
-          {features.map((feature, index) => (
-            <div key={index} className="feature-item">
-              <div className="feature-icon">
-                <i className={feature.icon}></i>
-              </div>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-            </div>
-          ))}
-        </div>
+      <h2 className="reveal">
+        Ponad 30 lat doświadczenia, zaufany serwis i konkurencyjne ceny.
+      </h2>
+      <div className="features-grid">
+        {features.map((feature) => (
+          <div key={feature.title} className="feature-item reveal">
+            <h3>{feature.title}</h3>
+            <p>{feature.description}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
