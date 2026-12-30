@@ -95,6 +95,11 @@
 @media (max-width: 860px) {
   .navbar {
     top: 16px;
+    min-height: 48px;
+  }
+
+  .menu {
+    padding-top: 16px;
   }
 
   .nav-logo {

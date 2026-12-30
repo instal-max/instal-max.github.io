@@ -9,7 +9,7 @@ const features = [
   },
   {
     title: "Doświadczony technik",
-    description: "Specjaliści od systemów grzewczych",
+    description: "Specjalista od systemów grzewczych",
   },
   {
     title: "Konkurencyjne ceny",
