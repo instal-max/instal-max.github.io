@@ -76,7 +76,8 @@ const Hero: React.FC = () => {
         <div className="hero-copy">
           <h1 className="rise">
             Centralne <br />
-            Ogrzewanie
+            Ogrzewanie <br />
+            Wieluń
           </h1>
           <div className="hero-bottom rise">
             <p>

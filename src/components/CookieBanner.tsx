@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { company } from "../company";
 import "./CookieBanner.css";
 
@@ -9,8 +9,10 @@ const wasDismissed = () =>
   document.cookie.split("; ").includes(`${COOKIE_NAME}=ok`);
 
 const CookieBanner: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(() => !wasDismissed());
+  const [isOpen, setIsOpen] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+
+  useEffect(() => setIsOpen(!wasDismissed()), []);
 
   if (!isOpen) {
     return null;

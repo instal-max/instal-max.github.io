@@ -23,6 +23,13 @@ test('every in-page link points to an existing section', () => {
   expect(missing).toEqual([]);
 });
 
+test('footer shows the current year', () => {
+  render(<App />);
+  expect(
+    screen.getByText(new RegExp(`© ${new Date().getFullYear()} InstalMax`))
+  ).toBeInTheDocument();
+});
+
 test('cookie banner stays closed after it is accepted', () => {
   const title = /używa plików cookie/i;
   const { unmount } = render(<App />);

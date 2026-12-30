@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { company, navLinks } from "../company";
 import "./Footer.css";
 
@@ -10,6 +10,10 @@ const services = [
 ];
 
 const Footer: React.FC = () => {
+  // Set in the browser, otherwise the prerendered page would keep the build year
+  const [year, setYear] = useState<number>();
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   return (
     <footer className="footer">
       <div className="footer-content">
@@ -69,7 +73,7 @@ const Footer: React.FC = () => {
       </svg>
       <div className="footer-bottom">
         <p>
-          &copy; {new Date().getFullYear()} {company.name}. Wszelkie prawa
+          &copy; {year} {company.name}. Wszelkie prawa
           zastrzeżone.
         </p>
         <p>Centralne ogrzewanie, Wieluń i okolice</p>
