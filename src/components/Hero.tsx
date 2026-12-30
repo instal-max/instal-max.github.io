@@ -1,33 +1,41 @@
 import React, { useEffect, useRef } from "react";
 import { company } from "../company";
 import photo from "../images/hero.webp";
+import phonePhoto from "../images/hero-phone.webp";
 import "./Hero.css";
 
-// Traced from hero.webp at 1600x1067, ordered from the farthest section to the nearest
-const radiatorSections = [
-  "M305 1080L308 470Q312 428 345 427L620 420L640 1080",
-  "M330 1080L333 500Q336 440 372 437L650 423L670 1080",
-  "M362 1080L365 510Q368 446 405 443L700 427L715 433V1080",
-  "M398 1080L400 520Q404 453 445 450L760 433L775 440V1080",
-  "M433 1080L435 525Q440 461 485 458L820 440L840 447V1080",
-  "M483 1080L484 535Q490 469 540 465L890 447L910 455V1080",
-  "M539 1080L541 550Q549 480 605 475L980 457L1002 467V1080",
-  "M608 1080L612 560Q622 495 680 490L1090 467L1112 483V1080",
-  "M695 1080L703 595Q715 512 785 505L1210 480L1238 502V1080",
-  "M818 1080L822 630Q835 538 915 529L1370 497L1405 525V1080",
-  "M975 1080L985 700Q1000 572 1090 562L1550 515L1620 556V1080",
-  "M1205 1080L1213 780Q1228 640 1345 622L1620 572V1080",
+// Traced from hero.webp at 1600x1067; hero-phone.webp is the right half of the same photo
+const wall = "M0 391L237 394M1500 130L1494 1080M1592 0L1588 1080";
+
+const pipes = [
+  "M1332 474V1080H1353V474Z",
+  "M1340 476V1080",
+  "M1304 356H1334Q1355 358 1355 378V398H1333V384Q1333 378 1327 378H1304Z",
+  "M1336 412V426Q1325 428 1325 438Q1326 449 1333 450V460H1360L1371 451V418L1362 412Z",
+  "M1323 396H1365L1366 412L1352 416H1336L1323 412Z",
+  "M1325 460H1362V473L1355 476H1333L1325 472Z",
+  "M1304 354H1317V379H1304Z",
 ];
 
-const openings = [
-  "M783 1080L796 730Q800 680 820 660",
-  "M914 1080L928 780Q936 700 976 686",
-  "M1104 1080L1120 840Q1136 752 1212 738",
-  "M1404 1080L1420 930Q1434 830 1492 824Q1546 828 1546 890Q1544 960 1524 1080",
+const thermostat = [
+  "M1398 413Q1412 403 1427 403Q1474 408 1474 437Q1472 470 1427 471Q1410 470 1397 460Z",
+  "M1371 415Q1385 413 1394 408Q1400 420 1399 437Q1400 455 1393 466Q1383 460 1371 459Z",
+  "M1402 429L1414 427M1402 441L1414 443M1447 423Q1460 425 1468 430M1448 431L1469 434M1448 440H1469M1447 448Q1460 447 1468 443",
 ];
 
-const wall =
-  "M0 272L605 281L1600 180M0 490L305 476M0 692L306 682M46 110L96 1080M276 200L300 440M486 206L491 420M605 281V416M760 268V432M912 253L906 450M1126 229L1113 480M1456 194L1436 522M96 0L104 96L740 122L744 0M98 190L776 206L780 0M812 256L1600 166M818 0L812 256M900 178L1600 30M900 178L906 0";
+const panel = [
+  "M242 353H237V374H242Z",
+  "M242 1080V336Q242 321 257 321H1288Q1303 321 1303 336V1080",
+  "M260 1080V352Q260 341 271 341H1276Q1286 341 1286 352V1080",
+];
+
+const ribs = Array.from({ length: 13 }, (_, i) => {
+  const right = 370 + i * 71;
+  const left = right - 42;
+  return `M${left} 1080V402Q${left} 387 ${left + 12} 387H${right - 12}Q${right} 387 ${right} 402V1080`;
+});
+
+const drawing = [wall, ...pipes, ...thermostat, ...panel, ...ribs];
 
 const Hero: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -59,20 +67,17 @@ const Hero: React.FC = () => {
         <svg
           className="hero-drawing"
           viewBox="0 0 1600 1067"
-          preserveAspectRatio="xMidYMid slice"
+          preserveAspectRatio="xMaxYMid slice"
           aria-hidden="true"
         >
-          <path pathLength="1" d={wall} />
-          {radiatorSections.map((d) => (
-            <path key={d} pathLength="1" d={d} />
-          ))}
-          {openings.map((d) => (
+          {drawing.map((d) => (
             <path key={d} pathLength="1" d={d} />
           ))}
         </svg>
-        <div className="hero-photo">
+        <picture className="hero-photo">
+          <source media="(max-aspect-ratio: 3/4)" srcSet={phonePhoto} />
           <img src={photo} alt="" />
-        </div>
+        </picture>
         <div className="hero-copy">
           <h1 className="rise">
             Centralne <br />

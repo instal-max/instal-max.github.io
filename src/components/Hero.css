@@ -31,15 +31,20 @@
   opacity: calc(1.25 - var(--progress, 0) * 2);
 }
 
+.hero-photo img {
+  object-position: right;
+}
+
 .hero-photo::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
-      rgba(29, 29, 29, 0.75),
-      rgba(29, 29, 29, 0.1) 45%
+      rgba(29, 29, 29, 0.7),
+      rgba(29, 29, 29, 0.3) 50%,
+      rgba(29, 29, 29, 0.6)
     ),
-    rgba(29, 29, 29, 0.3);
+    rgba(29, 29, 29, 0.25);
 }
 
 .hero-copy {
