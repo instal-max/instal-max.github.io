@@ -40,7 +40,7 @@ jobs:
           find . -maxdepth 1 -name "*.html" -not -name "favicon-test.html" -delete
           find . -maxdepth 1 -name "*.js" -delete
           find . -maxdepth 1 -name "*.css" -delete
-          find . -maxdepth 1 -name "*.json" -not -name "package*.json" -delete
+          find . -maxdepth 1 -name "*.json" -not -name "package*.json" -not -name "tsconfig.json" -delete
           find . -maxdepth 1 -name "*.ico" -delete
           find . -maxdepth 1 -name "*.png" -delete
           find . -maxdepth 1 -name "*.svg" -not -path "./src/*" -not -path "./public/*" -delete
