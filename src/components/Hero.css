@@ -1,218 +1,122 @@
-.hero {
+.hero-stage {
   position: relative;
-  isolation: isolate;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.hero-drawing,
+.hero-photo,
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-drawing {
+  fill: var(--cream);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.hero-drawing path:first-child {
+  fill: none;
+  stroke-width: 1.4;
+}
+
+.hero-photo {
+  opacity: calc(1.25 - var(--progress, 0) * 2);
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      rgba(29, 29, 29, 0.75),
+      rgba(29, 29, 29, 0.1) 45%
+    ),
+    rgba(29, 29, 29, 0.3);
+}
+
+.hero-copy {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 92px var(--gutter) 40px;
-  overflow: hidden;
-  background: linear-gradient(
-    #7f92b3 0%,
-    #a5b9d0 32%,
-    #d5dde3 54%,
-    #f7dccd 78%,
-    #fff 100%
-  );
+  justify-content: space-between;
+  padding: max(17vh, 110px) var(--gutter) 40px;
+  color: var(--cream);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
-.hero-clouds {
-  position: absolute;
-  inset: 25% auto 0 0;
-  z-index: -1;
-  width: 200%;
-  background-image: radial-gradient(
-      ellipse 13% 24% at 18% 52%,
-      rgba(255, 246, 240, 0.95),
-      transparent
-    ),
-    radial-gradient(
-      ellipse 17% 20% at 30% 64%,
-      rgba(255, 233, 221, 0.95),
-      transparent
-    ),
-    radial-gradient(
-      ellipse 9% 15% at 41% 55%,
-      rgba(255, 255, 255, 0.85),
-      transparent
-    ),
-    radial-gradient(
-      ellipse 15% 26% at 72% 36%,
-      rgba(255, 250, 247, 0.9),
-      transparent
-    ),
-    radial-gradient(
-      ellipse 12% 16% at 84% 48%,
-      rgba(255, 236, 226, 0.9),
-      transparent
-    );
-  background-size: 50% 100%;
-  mask-image: linear-gradient(#000 60%, transparent);
+.is-drawing .hero-copy {
+  opacity: 0;
+  visibility: hidden;
 }
 
-.hero-wordmark {
-  --delay: 0.7s;
-  margin-left: -0.07em;
-  font-size: 21.5vw;
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
+.hero-copy h1 {
+  --delay: 1.1s;
+  font-size: clamp(1.75rem, 0.6rem + 6.4vw, 8rem);
+  line-height: 1.02;
 }
 
-.hero-stage,
 .hero-bottom {
+  --delay: 1.3s;
   display: grid;
-  grid-template-columns: 62.5% 1fr;
-}
-
-.hero-stage {
-  flex: 1;
-  align-items: start;
-}
-
-.hero-stage h1 {
-  --delay: 0.1s;
-  margin-top: 2vw;
-  font-size: clamp(2.75rem, 4.3vw, 5.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-}
-
-.hero-radiator {
-  position: relative;
-  justify-self: center;
-  /* Height left under the wordmark, times the drawing's aspect ratio */
-  width: clamp(280px, calc((100vh - 240px - 15.5vw) * 1.76), 80%);
-  margin-top: -4.8vw;
-  overflow: visible;
-}
-
-.hero-bottom {
-  align-items: end;
-  padding-top: 32px;
-}
-
-.hero-bottom p {
-  --delay: 0.3s;
-  max-width: 30em;
-  font-size: 1.375rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  gap: 28px;
+  max-width: 34rem;
+  font-size: 1.25rem;
 }
 
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-}
-
-.hero-buttons .btn {
-  --delay: 0.45s;
-}
-
-.hero-buttons .btn + .btn {
-  --delay: 0.6s;
+  gap: 12px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-clouds {
-    animation: clouds 70s linear infinite;
+  .hero {
+    height: 190vh;
   }
 
-  .hero-radiator {
-    animation: arrive 1.8s cubic-bezier(0.22, 1, 0.36, 1) backwards,
-      bank 7s ease-in-out infinite alternate;
+  .hero-stage {
+    position: sticky;
+    top: 0;
   }
 
-  .radiator-body {
-    animation: hover 4s ease-in-out infinite alternate;
+  .hero-drawing path {
+    stroke-dasharray: 1;
+    animation: draw 1.3s ease-out backwards;
   }
 
-  .radiator-heat {
-    animation: glow 3s ease-in-out 4s infinite alternate;
-  }
-
-  .radiator-heat rect {
-    animation: heat-up 1.4s ease-out backwards;
+  .hero-photo img,
+  .hero-photo::after {
+    animation: develop 1.1s ease 0.8s backwards;
   }
 }
 
-@keyframes clouds {
-  to {
-    transform: translateX(-50%);
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 
-/* Uses translate so it can run alongside bank, which animates transform */
-@keyframes arrive {
+@keyframes develop {
   from {
     opacity: 0;
-    translate: -18vw 60px;
-  }
-}
-
-@keyframes bank {
-  from {
-    transform: perspective(1100px) rotateY(-20deg) rotateX(5deg) rotate(-3deg);
-  }
-  to {
-    transform: perspective(1100px) rotateY(20deg) rotateX(-4deg) rotate(3deg);
-  }
-}
-
-@keyframes hover {
-  from {
-    transform: translateY(4px);
-  }
-  to {
-    transform: translateY(-14px);
-  }
-}
-
-@keyframes heat-up {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes glow {
-  to {
-    opacity: 0.45;
   }
 }
 
 @media (max-width: 860px) {
-  .hero {
-    padding-top: 84px;
-    padding-bottom: 32px;
-  }
-
-  .hero-clouds {
-    width: 600%;
-  }
-
-  .hero-stage,
-  .hero-bottom {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-stage {
-    align-content: space-between;
-  }
-
-  .hero-stage h1 {
-    order: -1;
-    margin-top: 20px;
-  }
-
-  .hero-radiator {
-    width: min(100%, 560px);
-    margin-top: 32px;
+  .hero-copy {
+    padding-bottom: 28px;
   }
 
   .hero-bottom {
-    gap: 24px;
+    font-size: 1.125rem;
   }
 }

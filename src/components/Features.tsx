@@ -1,44 +1,49 @@
 import React from "react";
+import boilerRoom from "../images/boiler-room.webp";
 import "./Features.css";
 
-interface FeatureItem {
-  title: string;
-  description: string;
-}
+const features = [
+  {
+    title: "Serwis awaryjny",
+    description: "Naprawy awaryjne, gdy najbardziej ich potrzebujesz",
+  },
+  {
+    title: "Doświadczony technik",
+    description: "Specjaliści od systemów grzewczych",
+  },
+  {
+    title: "Konkurencyjne ceny",
+    description:
+      "Uczciwe, przejrzyste ceny na usługi grzewcze bez ukrytych opłat",
+  },
+  {
+    title: "Gwarancja satysfakcji",
+    description: "100% gwarancja satysfakcji na prace",
+  },
+];
 
 const Features: React.FC = () => {
-  const features: FeatureItem[] = [
-    {
-      title: "Serwis awaryjny",
-      description: "Naprawy awaryjne, gdy najbardziej ich potrzebujesz",
-    },
-    {
-      title: "Certyfikowani technicy",
-      description: "Specjaliści od systemów grzewczych",
-    },
-    {
-      title: "Konkurencyjne ceny",
-      description:
-        "Uczciwe, przejrzyste ceny na usługi grzewcze bez ukrytych opłat",
-    },
-    {
-      title: "Gwarancja satysfakcji",
-      description: "100% gwarancja satysfakcji na prace",
-    },
-  ];
-
   return (
     <section className="features">
-      <h2 className="reveal">
-        Ponad 30 lat doświadczenia, zaufany serwis i konkurencyjne ceny.
-      </h2>
-      <div className="features-grid">
-        {features.map((feature) => (
-          <div key={feature.title} className="feature-item reveal">
-            <h3>{feature.title}</h3>
-            <p>{feature.description}</p>
-          </div>
-        ))}
+      <img src={boilerRoom} alt="" loading="lazy" />
+      <div className="features-content">
+        <h2 className="reveal">Zaufany serwis.</h2>
+        <p className="reveal">
+          Jakość pracy, niezawodny serwis, konkurencyjne ceny.
+        </p>
+        <div className="features-grid">
+          {features.map((feature) => (
+            <details key={feature.title} className="feature">
+              <summary>
+                <h3>{feature.title}</h3>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <p>{feature.description}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

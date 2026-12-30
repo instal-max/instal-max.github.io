@@ -20,7 +20,7 @@ A modern, mobile-friendly React website for InstalMax, a central heating install
 - **Frontend**: React 18, TypeScript
 - **Styling**: CSS3 (Grid, Flexbox, CSS Variables)
 - **Icons**: Inline SVG
-- **Fonts**: Google Fonts (Inter Tight)
+- **Fonts**: Google Fonts (Saira)
 - **Build Tool**: Create React App
 - **Deployment**: GitHub Pages with GitHub Actions
 

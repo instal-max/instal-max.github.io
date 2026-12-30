@@ -1,12 +1,14 @@
 :root {
-  --ink: #000d10;
-  --night: #151623;
-  --grey: #6d7175;
-  --flame: #ff6b35;
-  --clay: #c98468;
-  --sky: #9db1cb;
-  --gutter: clamp(20px, 4.2vw, 88px);
-  --section: clamp(80px, 10vw, 180px);
+  --cream: #fff5e8;
+  --sand: #ebe1d4;
+  --ink: #1d1d1d;
+  --grey: #6b655c;
+  --blue: #2355a0;
+  --gutter: clamp(20px, 2.3vw, 48px);
+  --section: clamp(80px, 11vw, 176px);
+  --radius: 8px;
+  --display: "Saira", "Arial Black", Arial, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -16,20 +18,31 @@
 }
 
 body {
-  font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Helvetica Neue", Arial, sans-serif;
   font-size: 1.125rem;
-  line-height: 1.3;
+  line-height: 1.5;
   color: var(--ink);
-  background-color: #fff;
+  background-color: var(--cream);
 }
 
 h1,
 h2,
 h3 {
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 700;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 0.5rem + 5vw, 4.25rem);
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
 }
 
 ul {
@@ -44,37 +57,42 @@ a {
 .btn {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 50px;
   padding: 0 24px;
-  border: 1px solid var(--ink);
-  border-radius: 100px;
+  border: 1px solid transparent;
+  border-radius: 4px;
   background: none;
   color: inherit;
   cursor: pointer;
-  font-family: inherit;
-  font-size: 1.0625rem;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-stretch: 125%;
   font-weight: 600;
+  text-transform: uppercase;
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-primary {
-  background-color: var(--ink);
+  background-color: var(--blue);
   color: #fff;
 }
 
 .btn-primary:hover {
-  background-color: var(--flame);
-  color: var(--ink);
+  background-color: #17407f;
+}
+
+.btn-secondary {
+  border-color: currentColor;
 }
 
 .btn-secondary:hover {
-  background-color: var(--ink);
-  color: #fff;
+  background-color: var(--cream);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--flame);
+  outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
@@ -83,10 +101,9 @@ a {
     scroll-behavior: smooth;
   }
 
-  .drop-in,
+  .rise,
   .revealed {
-    animation: drop-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s)
-      backwards;
+    animation: rise 0.9s var(--ease) var(--delay, 0s) backwards;
   }
 
   .reveal:not(.revealed) {
@@ -94,9 +111,9 @@ a {
   }
 }
 
-@keyframes drop-in {
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(-40px);
+    transform: translateY(40px);
   }
 }

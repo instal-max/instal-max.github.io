@@ -12,15 +12,17 @@ const services = [
 const Footer: React.FC = () => {
   return (
     <footer className="footer">
-      <p className="footer-wordmark" translate="no">
-        {company.name}
-      </p>
       <div className="footer-content">
-        <p className="footer-about">
-          Twój zaufany partner w zakresie centralnego ogrzewania, naprawy
-          sterowników i wymiany pieca. Jakość pracy, niezawodny serwis,
-          konkurencyjne ceny.
-        </p>
+        <div>
+          <h3>Firma</h3>
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
         <div>
           <h3>Usługi</h3>
           <ul>
@@ -32,22 +34,45 @@ const Footer: React.FC = () => {
           </ul>
         </div>
         <div>
-          <h3>Firma</h3>
+          <h3>Godziny pracy</h3>
           <ul>
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
+            {company.hours.map(({ days, time }) => (
+              <li key={days}>
+                {days} <br />
+                <span>{time}</span>
               </li>
             ))}
           </ul>
         </div>
+        <div>
+          <h3>Kontakt</h3>
+          <ul>
+            <li>
+              <a href={company.phoneHref}>{company.phone}</a>
+            </li>
+            <li className="footer-email">
+              <a href={`mailto:${company.email}`}>{company.email}</a>
+            </li>
+            <li>
+              <address>
+                {company.address[0]} <br />
+                {company.address[1]}
+              </address>
+            </li>
+          </ul>
+        </div>
       </div>
+      <svg className="footer-wordmark" viewBox="0 0 1000 118" aria-hidden="true">
+        <text x="-6" y="112" textLength="1008" lengthAdjust="spacingAndGlyphs">
+          {company.name.toUpperCase()}.
+        </text>
+      </svg>
       <div className="footer-bottom">
         <p>
           &copy; {new Date().getFullYear()} {company.name}. Wszelkie prawa
           zastrzeżone.
         </p>
-        <p>{company.address.join(", ")}</p>
+        <p>Centralne ogrzewanie, Wieluń i okolice</p>
       </div>
     </footer>
   );
