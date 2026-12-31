@@ -102,6 +102,10 @@
 }
 
 @media (max-width: 600px) {
+  .features > img {
+    object-position: 64%;
+  }
+
   .features-grid {
     grid-template-columns: 1fr;
     gap: 12px;

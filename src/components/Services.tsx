@@ -1,13 +1,13 @@
 import React from "react";
+import boiler from "../images/boiler.webp";
 import controller from "../images/controller.webp";
-import heating from "../images/heating.webp";
-import stove from "../images/stove.webp";
+import manifold from "../images/manifold.webp";
 import "./Services.css";
 
 const services = [
   {
-    image: heating,
-    alt: "Rury, zawory i manometry instalacji grzewczej",
+    image: manifold,
+    alt: "Rozdzielacz ogrzewania podłogowego z pompą i termometrem",
     title: "Centralne Ogrzewanie Wieluń",
     description:
       "Kompletny montaż systemu centralnego ogrzewania z nowoczesnym, energooszczędnym sprzętem i profesjonalną instalacją.",
@@ -32,8 +32,8 @@ const services = [
     ],
   },
   {
-    image: stove,
-    alt: "Ogień za szybą czarnego pieca",
+    image: boiler,
+    alt: "Technik w rękawicach pracujący przy kotle grzewczym",
     title: "Wymiana Pieca C.O. Wieluń",
     description:
       "Profesjonalna wymiana pieca, montaż nowoczesnych kotłów gazowych, elektrycznych i na paliwa stałe.",

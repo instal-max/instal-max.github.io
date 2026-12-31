@@ -1,5 +1,5 @@
 import React from "react";
-import boilerRoom from "../images/boiler-room.webp";
+import radiatorFitting from "../images/radiator-fitting.webp";
 import "./Features.css";
 
 const features = [
@@ -25,7 +25,7 @@ const features = [
 const Features: React.FC = () => {
   return (
     <section className="features">
-      <img src={boilerRoom} alt="" loading="lazy" />
+      <img src={radiatorFitting} alt="" loading="lazy" />
       <div className="features-content">
         <h2 className="reveal">Zaufany serwis.</h2>
         <p className="reveal">
