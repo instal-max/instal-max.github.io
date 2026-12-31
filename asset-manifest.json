@@ -1,24 +1,24 @@
 {
   "files": {
-    "main.css": "/static/css/main.1ec5c326.css",
-    "main.js": "/static/js/main.8c633a6f.js",
+    "main.css": "/static/css/main.a3a02156.css",
+    "main.js": "/static/js/main.3132af8c.js",
     "static/js/453.8bd4ac7c.chunk.js": "/static/js/453.8bd4ac7c.chunk.js",
     "static/media/hero.webp": "/static/media/hero.f62eb16470a3c8d4613a.webp",
-    "static/media/boiler-room.webp": "/static/media/boiler-room.8607b256c2fe434e1bbf.webp",
     "static/media/contact.webp": "/static/media/contact.c83a0bf67c4215138c8f.webp",
-    "static/media/heating.webp": "/static/media/heating.062b26fa742182b140a3.webp",
-    "static/media/stove.webp": "/static/media/stove.68c373a0826229003e7f.webp",
     "static/media/radiator.webp": "/static/media/radiator.9665236b3ebe5ad24c6c.webp",
     "static/media/hero-phone.webp": "/static/media/hero-phone.7146caf4b0ef05af58bb.webp",
+    "static/media/radiator-fitting.webp": "/static/media/radiator-fitting.538f2fd492f4adc1a6cf.webp",
+    "static/media/manifold.webp": "/static/media/manifold.a47dc546d7a376f9ce35.webp",
+    "static/media/boiler.webp": "/static/media/boiler.6d2c4e1bfce9ced85341.webp",
     "static/media/room.webp": "/static/media/room.ecf36d34ddfca8452c9a.webp",
     "static/media/controller.webp": "/static/media/controller.856b1b29daee6c5a06f5.webp",
     "index.html": "/index.html",
-    "main.1ec5c326.css.map": "/static/css/main.1ec5c326.css.map",
-    "main.8c633a6f.js.map": "/static/js/main.8c633a6f.js.map",
+    "main.a3a02156.css.map": "/static/css/main.a3a02156.css.map",
+    "main.3132af8c.js.map": "/static/js/main.3132af8c.js.map",
     "453.8bd4ac7c.chunk.js.map": "/static/js/453.8bd4ac7c.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.1ec5c326.css",
-    "static/js/main.8c633a6f.js"
+    "static/css/main.a3a02156.css",
+    "static/js/main.3132af8c.js"
   ]
 }
